@@ -77,10 +77,10 @@ openai = [
 novita = [
     "langchain-openai>=0.2",
 ]
-# Imported by grapharc/gateway/uberllm.py. UberLLM speaks the OpenAI wire format
-# against its own endpoint, so this needs the same client and no UberLLM-specific
+# Imported by grapharc/gateway/martllm.py. MartLLM speaks the OpenAI wire format
+# against its own endpoint, so this needs the same client and no MartLLM-specific
 # package.
-uberllm = [
+martllm = [
     "langchain-openai>=0.2",
 ]
 # Imported by grapharc/gateway/ollama.py. Ollama speaks the OpenAI wire format,
@@ -127,7 +127,7 @@ slack = [
 ]
 # Everything above. Self-referential so it cannot drift out of sync.
 all = [
-    "grapharc[api,ladybug,mcp,novita,ollama,openai,openrouter,otel,server,slack,uberllm]",
+    "grapharc[api,ladybug,mcp,novita,ollama,openai,openrouter,otel,server,slack,martllm]",
 ]
 
 [dependency-groups]

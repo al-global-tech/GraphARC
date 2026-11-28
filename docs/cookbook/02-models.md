@@ -25,7 +25,7 @@ for spec in (
     "openrouter/anthropic/claude-haiku-4.5",
     "openai/gpt-4o-mini",
     "novita/moonshotai/kimi-k3",
-    "uberllm/deepseek/deepseek-v4.1-flash",
+    "martllm/deepseek/deepseek-v4.1-flash",
     "ollama/llama3.1",
     "mock/anything",
 ):
@@ -41,7 +41,7 @@ print(model.invoke("say hi").content)
 {'spec': 'openrouter/anthropic/claude-haiku-4.5', 'backend': 'openrouter', 'model': 'anthropic/claude-haiku-4.5'}
 {'spec': 'openai/gpt-4o-mini', 'backend': 'openai', 'model': 'gpt-4o-mini'}
 {'spec': 'novita/moonshotai/kimi-k3', 'backend': 'novita', 'model': 'moonshotai/kimi-k3'}
-{'spec': 'uberllm/deepseek/deepseek-v4.1-flash', 'backend': 'uberllm', 'model': 'deepseek/deepseek-v4.1-flash'}
+{'spec': 'martllm/deepseek/deepseek-v4.1-flash', 'backend': 'martllm', 'model': 'deepseek/deepseek-v4.1-flash'}
 {'spec': 'ollama/llama3.1', 'backend': 'ollama', 'model': 'llama3.1'}
 {'spec': 'mock/anything', 'backend': 'mock', 'model': 'anything'}
 hello from a scripted model
@@ -55,7 +55,7 @@ There are seven backends:
 | `openrouter` | `OPENROUTER_API_KEY` | one key, most vendors, per-call cost in the response |
 | `openai` | `OPENAI_API_KEY` | the OpenAI API directly, or any endpoint via `OPENAI_BASE_URL` |
 | `novita` | `NOVITA_API_KEY` | Novita's own endpoint, token counts but no per-call cost |
-| `uberllm` | `UBERLLM_API_KEY` | one key, many vendors, per-call cost in the response |
+| `martllm` | `MARTLLM_API_KEY` | one key, many vendors, per-call cost in the response (MartLLM was formerly UberLLM) |
 | `ollama` | none — a local server | models on your own machine, free and offline |
 | `mock` | none | a scripted test double |
 
@@ -69,7 +69,7 @@ needs it. Asking for `claude-cli` therefore does not require `langchain-openai`,
 for `openrouter` does not require the Claude CLI to be installed. A missing optional
 dependency fails for the backend that wanted it and nothing else.
 
-`openrouter`, `openai`, `novita`, `uberllm` and `ollama` all speak the OpenAI wire format and
+`openrouter`, `openai`, `novita`, `martllm` and `ollama` all speak the OpenAI wire format and
 share one base class, so they behave identically on everything except money and routing: same
 `bind_tools`, same `with_structured_output`, same streaming and async, same retry policy,
 same usage envelope.
@@ -99,7 +99,7 @@ except UnknownBackendError as exc:
 ('openrouter', 'openai/gpt-4o-mini:floor')
 ('claude-cli', 'anthropic/claude-haiku-4.5')
 ('openai', 'gpt-4o-mini')
-UnknownBackendError: unknown backend 'opnerouter' in spec 'opnerouter/openai/gpt-4o-mini'; expected one of: claude-cli, openrouter, openai, novita, uberllm, ollama, mock — or a bare model name for the claude-cli default
+UnknownBackendError: unknown backend 'opnerouter' in spec 'opnerouter/openai/gpt-4o-mini'; expected one of: claude-cli, openrouter, openai, novita, martllm, ollama, mock — or a bare model name for the claude-cli default
 ```
 
 Only the first segment is a backend, because OpenRouter model ids are themselves
@@ -128,11 +128,11 @@ model through the broker is still `openrouter/openai/gpt-4o-mini`.
 <!-- verified: cli -->
 ```console
 $ grapharc models
-backends: claude-cli, openrouter, openai, novita, uberllm, ollama, mock
+backends: claude-cli, openrouter, openai, novita, martllm, ollama, mock
 openrouter key: <unset>
 openai key: <unset>
 novita key: <unset>
-uberllm key: <unset>
+martllm key: <unset>
 ollama url: http://localhost:11434/v1
 
 examples:
@@ -141,7 +141,7 @@ examples:
   openrouter/openai/gpt-4o-mini:floor     cheapest provider for that model
   openai/gpt-4o-mini                      the OpenAI API directly, your key
   novita/moonshotai/kimi-k3               Novita's own endpoint, your key
-  uberllm/deepseek/deepseek-v4.1-flash    one key, many vendors, cost per call
+  martllm/deepseek/deepseek-v4.1-flash    one key, many vendors, cost per call
   ollama/llama3.1                         a local server, no key and no bill
 
 grapharc models --check  probes which of these this machine can use
@@ -177,7 +177,7 @@ openai       unusable  no API key (set OPENAI_API_KEY, or add one to .env)
                        credential: <unset>
 novita       unusable  no API key (set NOVITA_API_KEY, or add one to .env)
                        credential: <unset>
-uberllm      unusable  no API key (set UBERLLM_API_KEY, or add one to .env)
+martllm      unusable  no API key (set MARTLLM_API_KEY, or add one to .env)
                        credential: <unset>
 ollama       usable    local server at http://localhost:11434/v1
                        credential: none needed (local server)

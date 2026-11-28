@@ -115,23 +115,23 @@ def _probe_novita() -> dict[str, Any]:
     }
 
 
-def _probe_uberllm() -> dict[str, Any]:
-    from grapharc.gateway import redact, uberllm_api_key
+def _probe_martllm() -> dict[str, Any]:
+    from grapharc.gateway import martllm_api_key, redact
 
-    key = uberllm_api_key()
+    key = martllm_api_key()
     has_dependency = importlib.util.find_spec("langchain_openai") is not None
     missing = []
     if not key:
-        missing.append("no API key (set UBERLLM_API_KEY, or add one to .env)")
+        missing.append("no API key (set MARTLLM_API_KEY, or add one to .env)")
     if not has_dependency:
-        missing.append("langchain-openai not installed (uv sync --extra uberllm)")
+        missing.append("langchain-openai not installed (uv sync --extra martllm)")
     return {
-        "backend": "uberllm",
+        "backend": "martllm",
         "kind": KIND_PROVIDER,
         "usable": bool(key) and has_dependency,
         "credential": redact(key),
         "detail": "; ".join(missing) or "api key configured and langchain-openai installed",
-        "checked": "credential presence only; no request was sent to api.uberllm.dev",
+        "checked": "credential presence only; no request was sent to api.martllm.com",
     }
 
 
@@ -193,7 +193,7 @@ def probe_backends(*, claude_path: str = "claude") -> list[dict[str, Any]]:
         "openrouter": _probe_openrouter,
         "openai": _probe_openai,
         "novita": _probe_novita,
-        "uberllm": _probe_uberllm,
+        "martllm": _probe_martllm,
         "ollama": _probe_ollama,
         "mock": _probe_mock,
     }

@@ -41,13 +41,13 @@ import pytest
 
 from grapharc.gateway import DEFAULT_RETRY_POLICY, NO_RETRY
 from grapharc.gateway.config import (
+    MARTLLM_KEYS,
     NOVITA_KEYS,
     OLLAMA_BASE_URL_KEYS,
     OLLAMA_KEYS,
     OPENAI_BASE_URL_KEYS,
     OPENAI_KEYS,
     OPENROUTER_KEYS,
-    UBERLLM_KEYS,
 )
 from grapharc.gateway.registry import BACKENDS, DEFAULT_BACKEND
 from grapharc.gateway.resilience import RETRYABLE_STATUS
@@ -79,7 +79,7 @@ _CREDENTIAL_ENV = frozenset(
         *OPENAI_KEYS,
         *OPENAI_BASE_URL_KEYS,
         *NOVITA_KEYS,
-        *UBERLLM_KEYS,
+        *MARTLLM_KEYS,
         *OLLAMA_KEYS,
         *OLLAMA_BASE_URL_KEYS,
     )
@@ -200,7 +200,7 @@ def _needs_openrouter(body: str) -> bool:
             "langchain_openai",
             '"openai/',
             '"novita/',
-            '"uberllm/',
+            '"martllm/',
             '"ollama/',
         )
     )
@@ -296,7 +296,7 @@ def test_cli_command_with_machine_dependent_output_runs(position, tmp_path):
 def test_the_backend_list_the_page_prints_is_the_real_one():
     page = DOC.read_text(encoding="utf-8")
     assert BACKENDS == (
-        "claude-cli", "openrouter", "openai", "novita", "uberllm", "ollama", "mock"
+        "claude-cli", "openrouter", "openai", "novita", "martllm", "ollama", "mock"
     )
     assert DEFAULT_BACKEND == "claude-cli"
     assert "There are seven backends:" in page
