@@ -6,7 +6,7 @@ endpoint (`https://api.martllm.com/v1`), not api.openai.com, so this builds on
 than on `openai.py`: the endpoint is fixed, not an override of OpenAI's own.
 
 Model ids on MartLLM are themselves `vendor/model` — `deepseek/deepseek-v4.1-flash`,
-`anthropic/claude-sonnet-4.6` — the same shape OpenRouter uses, so `vendor()` in
+`z-ai/glm-5.3` — the same shape OpenRouter uses, so `vendor()` in
 `registry.py` already reads the right author off a MartLLM spec with no
 backend-specific handling: `BACKEND_VENDOR` stays absent for `martllm`.
 

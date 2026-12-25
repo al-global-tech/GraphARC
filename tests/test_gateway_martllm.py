@@ -85,7 +85,7 @@ def test_martllm_always_points_at_its_own_endpoint(monkeypatch):
     ("spec", "backend", "model"),
     [
         ("martllm/deepseek/deepseek-v4.1-flash", "martllm", "deepseek/deepseek-v4.1-flash"),
-        ("martllm/anthropic/claude-sonnet-4.6", "martllm", "anthropic/claude-sonnet-4.6"),
+        ("martllm/z-ai/glm-5.3", "martllm", "z-ai/glm-5.3"),
     ],
 )
 def test_martllm_specs_split_the_way_the_docs_say(spec, backend, model):
@@ -112,7 +112,7 @@ def test_vendor_reads_the_model_authors_martllm_ids_carry():
     """MartLLM ids are themselves `vendor/model`, the same shape OpenRouter uses,
     so `vendor()` needs no MartLLM-specific entry in `BACKEND_VENDOR`."""
     assert vendor("martllm/deepseek/deepseek-v4.1-flash") == "deepseek"
-    assert vendor("martllm/anthropic/claude-sonnet-4.6") == "anthropic"
+    assert vendor("martllm/z-ai/glm-5.3") == "z-ai"
 
 
 # ------------------------------------------------- capabilities and accounting
